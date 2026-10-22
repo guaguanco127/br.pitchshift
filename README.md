@@ -49,7 +49,7 @@ This is a spectral Max/MSP abstraction, and Ableton Max for Live device that all
 
 This effect introduces a latency of 2048 samples. For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
 
-Only works as an abstraction or a device. External objects and RNBO not available yet. An important file is included in each folder called "br.pitchshift.pfft.1.3.maxpat". The abstraction needs it in the same folder; the Max for Live device is frozen and already contains it.
+Only works as an abstraction or a device. External objects and RNBO not available yet. The abstraction needs the file "br.pitchshift.pfft.1.3.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
 
 **On/Off:** Turn the effect on or bypass it. The default is bypass.
   
