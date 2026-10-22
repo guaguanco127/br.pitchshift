@@ -39,14 +39,14 @@
         "enablehscroll": 1,
         "enablevscroll": 1,
         "devicewidth": 0.0,
-        "description" : "br.pitchshift.pfft -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+        "description" : "br.pitchshift.pfft.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
         "digest": "",
         "tags": "",
         "style": "",
         "subpatcher_template": "",
         "assistshowspatchername": 0,
         "boxes": [
-{"box": {"id": "obj-signature", "maxclass": "comment", "numinlets": 1, "numoutlets": 0, "patching_rect": [680.0, 40.0, 520.0, 60.0], "text": "br.pitchshift.pfft -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74).", "linecount": 3}},
+{"box": {"id": "obj-signature", "maxclass": "comment", "numinlets": 1, "numoutlets": 0, "patching_rect": [680.0, 40.0, 520.0, 60.0], "text": "br.pitchshift.pfft.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74).", "linecount": 3}},
 
             {
                 "box": {
@@ -163,7 +163,7 @@
                         420,
                         20
                     ],
-                    "text": "br.pitchshift.pfft -- spectral pitch shift: gizmo~ moves the spectral peaks by the ratio",
+                    "text": "br.pitchshift.pfft.1.3 -- spectral pitch shift: gizmo~ moves the spectral peaks by the ratio",
                     "fontname": "Arial",
                     "fontsize": 12.0
                 }

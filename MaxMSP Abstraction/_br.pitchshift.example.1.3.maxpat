@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 85.0, 104.0, 1149.0, 756.0 ],
-        "description": "_br.pitchshift.example.1.2 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+        "description": "_br.pitchshift.example.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
         "showontab": 1,
         "boxes": [
             {
@@ -21,7 +21,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 831.0, 5.0, 448.0, 47.0 ],
-                    "text": "_br.pitchshift.example.1.2 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74)."
+                    "text": "_br.pitchshift.example.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74)."
                 }
             },
             {
@@ -249,7 +249,7 @@
                     "lockeddragscroll": 0,
                     "lockedsize": 0,
                     "maxclass": "bpatcher",
-                    "name": "br.pitchshift.abs.1.2.maxpat",
+                    "name": "br.pitchshift.abs.1.3.maxpat",
                     "numinlets": 7,
                     "numoutlets": 3,
                     "offset": [ 0.0, 0.0 ],
@@ -354,7 +354,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 201.0, 364.0, 706.0, 33.0 ],
-                    "text": "Keep both files from this folder together, next to your patch: br.pitchshift.abs.1.2.maxpat and br.pitchshift.pfft.maxpat (the FFT part). Hover over an inlet for its range and default. The shift adds 2048 samples of latency to the wet sound."
+                    "text": "Keep both files from this folder together, next to your patch: br.pitchshift.abs.1.3.maxpat and br.pitchshift.pfft.1.3.maxpat (the FFT part). Hover over an inlet for its range and default. The shift adds 2048 samples of latency to the wet sound."
                 }
             },
             {

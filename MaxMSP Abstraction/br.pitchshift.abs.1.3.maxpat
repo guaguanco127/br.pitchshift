@@ -1,6 +1,6 @@
 {
 	"patcher": {
-		"description": "br.pitchshift.abs.1.2 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+		"description": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
 		"fileversion": 1,
 		"appversion": {
 			"major": 9,
@@ -32,7 +32,7 @@
 						520.0,
 						60.0
 					],
-					"text": "br.pitchshift.abs.1.2 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74).",
+					"text": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74).",
 					"linecount": 3
 				}
 			},
@@ -1492,7 +1492,7 @@
 										112.0,
 										22.0
 									],
-									"text": "pfft~ br.pitchshift.pfft 2048 4"
+									"text": "pfft~ br.pitchshift.pfft.1.3 2048 4"
 								}
 							},
 							{
@@ -1511,7 +1511,7 @@
 										112.0,
 										22.0
 									],
-									"text": "pfft~ br.pitchshift.pfft 2048 4"
+									"text": "pfft~ br.pitchshift.pfft.1.3 2048 4"
 								}
 							},
 							{
@@ -1662,8 +1662,8 @@
 						1.0
 					],
 					"id": "obj-11",
-					"hint": "br.pitchshift.abs.1.2 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
-					"annotation": "br.pitchshift.abs.1.2 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+					"hint": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+					"annotation": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
 					"maxclass": "panel",
 					"mode": 0,
 					"numinlets": 1,
