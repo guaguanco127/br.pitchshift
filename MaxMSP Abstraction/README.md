@@ -25,7 +25,7 @@ Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with M
 
 ## What's New in 1.4
 
-- **No dip or doubling when switching On/Off.** The pitch-shifted sound leaves the FFT 1536 samples (about 35 ms at 44.1 kHz) after the sound goes in. Turning On now keeps the dry sound playing until the shifted sound arrives, then crossfades to it. Turning Off crossfades straight back to the dry sound, so the shifted tail no longer plays on top of it.
+- **No dip or doubling when switching On/Off.** The pitch-shifted sound leaves the FFT 1536 samples after the sound goes in. Turning On now keeps the dry sound playing until the shifted sound arrives, then crossfades to it. Turning Off crossfades straight back to the dry sound, so the shifted tail no longer plays on top of it.
 - The wait follows the current sample rate, so it lines up at any sample rate.
 - Every inlet, outlet, control and State message is unchanged, so 1.4 swaps in for 1.2 and 1.3 without rewiring.
 
@@ -54,7 +54,7 @@ Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with M
 
 This is a spectral Max/MSP abstraction, and Ableton Max for Live device that allows the user to transpose the pitch of a stereo signal up to two octaves and down to two octaves. Good for harmonization and microtonal pitch-shifting. Currently works in any sample rate or bit depth.
 
-This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512; about 35 ms at 44.1 kHz). For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
+This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512). For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
 
 Only works as an abstraction or a device. External objects and RNBO not available yet. An important file is included in each folder called "br.pitchshift.pfft.1.4.maxpat". The abstraction needs it in the same folder; the Max for Live device is frozen and already contains it.
 
