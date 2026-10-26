@@ -558,7 +558,7 @@
 						151.0,
 						47.0
 					],
-					"text": "The pitchshifter adds a 2048 sample latency to all signals coming in. "
+					"text": "The pitchshifter adds a 1536 sample latency to all signals coming in. "
 				}
 			},
 			{
@@ -2455,7 +2455,7 @@
 				"box": {
 					"id": "ps14-lat",
 					"maxclass": "newobj",
-					"text": "expr 2048000. / max($f1\\, 1.)",
+					"text": "expr 1536000. / max($f1\\, 1.)",
 					"numinlets": 1,
 					"numoutlets": 1,
 					"outlettype": [
@@ -2657,7 +2657,7 @@
 				"box": {
 					"id": "ps14-why",
 					"maxclass": "comment",
-					"text": "1.4 LATENCY-TIMED ON/OFF: the shifted sound leaves the pfft~ one window (2048 samples)\nafter it goes in. On: feed + unmute at once, but wait that long before crossfading\nbypass -> shifter output (no dip). Off: crossfade back at once (no doubled tail),\nmute after 250 ms. Wait = 2048 samples in ms from the real samplerate (dspstate~).",
+					"text": "1.4 LATENCY-TIMED ON/OFF: the shifted sound leaves the pfft~ window-hop (1536 samples)\nafter it goes in. On: feed + unmute at once, but wait that long before crossfading\nbypass -> shifter output (no dip). Off: crossfade back at once (no doubled tail),\nmute after 250 ms. Wait = 1536 samples in ms from the real samplerate (dspstate~).",
 					"linecount": 4,
 					"numinlets": 1,
 					"numoutlets": 0,
