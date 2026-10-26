@@ -1,17 +1,18 @@
-# Max/MSP Abstraction: br.pitchshift.abs.1.3  
+# Max/MSP Abstraction: br.pitchshift.abs.1.4  
 
 By Brian Riordan  
 guaguanco127 [at] gmail [dot] com  
 brianriordanmusic [at] gmail [dot] com  
 [https://www.brianriordanmusic.com/](https://www.brianriordanmusic.com/) 
 
-Repository for br.pitchshift.1.3, with all related files, can be found here: [https://github.com/guaguanco127/br.pitchshift](https://github.com/guaguanco127/br.pitchshift)  
+Repository for br.pitchshift.1.4, with all related files, can be found here: [https://github.com/guaguanco127/br.pitchshift](https://github.com/guaguanco127/br.pitchshift)  
 Additional programs can be found here: [https://github.com/guaguanco127/br.max](https://github.com/guaguanco127/br.max)  
 
-Versions 1.1 and 1.2 were updated with Max 9. Version 1.0 was created with Max/MSP 8.5.6. 
+Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with Max/MSP 8.5.6. 
 
 ## Table of Contents 
 
+[What's New in 1.4](#whats-new-in-14)  
 [What's New in 1.3](#whats-new-in-13)  
 [What's New in 1.2](#whats-new-in-12)  
 [What's New in 1.1](#whats-new-in-11)  
@@ -21,6 +22,12 @@ Versions 1.1 and 1.2 were updated with Max 9. Version 1.0 was created with Max/M
 [How To Use](#Use)  
 [State outlet](#State)  
 [Example Patch](#Example)  
+
+## What's New in 1.4
+
+- **No dip or doubling when switching On/Off.** The pitch-shifted sound leaves the FFT 2048 samples (about 46 ms at 44.1 kHz) after the sound goes in. Turning On now keeps the dry sound playing until the shifted sound arrives, then crossfades to it. Turning Off crossfades straight back to the dry sound, so the shifted tail no longer plays on top of it.
+- The wait follows the current sample rate, so it lines up at any sample rate.
+- Every inlet, outlet, control and State message is unchanged, so 1.4 swaps in for 1.2 and 1.3 without rewiring.
 
 ## What's New in 1.3
 
@@ -49,7 +56,7 @@ This is a spectral Max/MSP abstraction, and Ableton Max for Live device that all
 
 This effect introduces a latency of 2048 samples. For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
 
-Only works as an abstraction or a device. External objects and RNBO not available yet. An important file is included in each folder called "br.pitchshift.pfft.1.3.maxpat". The abstraction needs it in the same folder; the Max for Live device is frozen and already contains it.
+Only works as an abstraction or a device. External objects and RNBO not available yet. An important file is included in each folder called "br.pitchshift.pfft.1.4.maxpat". The abstraction needs it in the same folder; the Max for Live device is frozen and already contains it.
 
 **On/Off:** Turn the effect on or bypass it. The default is bypass.
   
@@ -71,13 +78,13 @@ By saving your logic in an abstraction, you can create modules that can be used 
 
 1. Make sure you have Max 9 installed in your computer. And, make sure you are using a Max patch that is inside of a folder.  
 
-2. Copy and paste br.pitchshift.abs.1.3.maxpat inside of the same folder as the Max patch you are using.      
+2. Copy and paste br.pitchshift.abs.1.4.maxpat inside of the same folder as the Max patch you are using.      
 
-3. Also, copy and paste the file called br.pitchshift.pfft.1.3.maxpat into the same folder. If this file is already there, then there is no reason to copy and paste it. **The abstraction will not work without this file.**
+3. Also, copy and paste the file called br.pitchshift.pfft.1.4.maxpat into the same folder. If this file is already there, then there is no reason to copy and paste it. **The abstraction will not work without this file.**
 
-4. In the Max patch you are using, create an object called br.pitchshift.abs.1.3 
+4. In the Max patch you are using, create an object called br.pitchshift.abs.1.4 
 
-5. Alternatively, you could also create this inside of a bpatcher object and use all of the preset UI objects featured inside the abstraction. To do this, create a bpatcher object. Then, go inside of its inspector, select "choose" next to "Patcher File" and select the br.pitchshift.abs.1.3.maxpat located within the same folder as your project. 
+5. Alternatively, you could also create this inside of a bpatcher object and use all of the preset UI objects featured inside the abstraction. To do this, create a bpatcher object. Then, go inside of its inspector, select "choose" next to "Patcher File" and select the br.pitchshift.abs.1.4.maxpat located within the same folder as your project. 
 
 ## <a name="Use"></a>How To Use
 
@@ -101,7 +108,9 @@ Every control has its own inlet. Sending a value to an inlet moves its on-screen
 | 2 | Right Out | Signal |
 | 3 | State | Messages: `<name> <value>` (see [State outlet](#State)) |
 
-**Updating from 1.1:** 1.2 only adds the State outlet; every inlet and the L/R outlets are unchanged. Replace br.pitchshift.abs.1.1.maxpat with br.pitchshift.abs.1.3.maxpat; br.pitchshift.pfft.1.3.maxpat stays the same.
+**Updating from 1.2 or 1.3:** nothing to rewire. Replace the old br.pitchshift.abs and br.pitchshift.pfft files with br.pitchshift.abs.1.4.maxpat and br.pitchshift.pfft.1.4.maxpat, and change the object name to br.pitchshift.abs.1.4.
+
+**Updating from 1.1:** 1.2 added the State outlet; every inlet and the L/R outlets are unchanged. Replace br.pitchshift.abs.1.1.maxpat and br.pitchshift.pfft.maxpat with br.pitchshift.abs.1.4.maxpat and br.pitchshift.pfft.1.4.maxpat.
 
 **Upgrading from 1.0:** inlets 1-5 are unchanged, but On/Off now defaults to 0 (bypass). Inlets 6 (Lowpass) and 7 (Highpass) are new.
 
@@ -121,7 +130,7 @@ The last outlet sends the current settings as named messages the moment they cha
 
 ## <a name="Example"></a>Example Patch
 
-Open _br.pitchshift.example.1.3.maxpat (keep it in the same folder as the abstraction and br.pitchshift.pfft.1.3.maxpat). Turn on the audio with the toggle, then raise the gain slider, which starts muted.
+Open _br.pitchshift.example.1.4.maxpat (keep it in the same folder as the abstraction and br.pitchshift.pfft.1.4.maxpat). Turn on the audio with the toggle, then raise the gain slider, which starts muted.
 
 - **Source:** the demo tone (a saw at 110 Hz on the left and 165 Hz on the right) is on when the patch opens; turn on the mic / line in 1 + 2 toggle to use your own sound.
 - **Pitch:** it opens bypassed, so click Pitch on the panel (or the On/Off toggle), then try the pitch messages (-12, -5, 0, 7, 12).

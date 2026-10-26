@@ -1,6 +1,6 @@
 {
 	"patcher": {
-		"description": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+		"description": "br.pitchshift.abs.1.4 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
 		"fileversion": 1,
 		"appversion": {
 			"major": 9,
@@ -32,7 +32,7 @@
 						520.0,
 						60.0
 					],
-					"text": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74).",
+					"text": "br.pitchshift.abs.1.4 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/\nCredits: built around gizmo~ (Cycling '74).",
 					"linecount": 3
 				}
 			},
@@ -1492,7 +1492,7 @@
 										112.0,
 										22.0
 									],
-									"text": "pfft~ br.pitchshift.pfft.1.3 2048 4"
+									"text": "pfft~ br.pitchshift.pfft.1.4 2048 4"
 								}
 							},
 							{
@@ -1511,7 +1511,7 @@
 										112.0,
 										22.0
 									],
-									"text": "pfft~ br.pitchshift.pfft.1.3 2048 4"
+									"text": "pfft~ br.pitchshift.pfft.1.4 2048 4"
 								}
 							},
 							{
@@ -1662,8 +1662,8 @@
 						1.0
 					],
 					"id": "obj-11",
-					"hint": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
-					"annotation": "br.pitchshift.abs.1.3 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+					"hint": "br.pitchshift.abs.1.4 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
+					"annotation": "br.pitchshift.abs.1.4 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: built around gizmo~ (Cycling '74).",
 					"maxclass": "panel",
 					"mode": 0,
 					"numinlets": 1,
@@ -1710,8 +1710,9 @@
 					"id": "obj-502",
 					"maxclass": "newobj",
 					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 3,
 					"outlettype": [
+						"bang",
 						"bang",
 						"bang"
 					],
@@ -1721,7 +1722,7 @@
 						40.0,
 						22.0
 					],
-					"text": "t b b"
+					"text": "t b b b"
 				}
 			},
 			{
@@ -2410,6 +2411,263 @@
 						""
 					]
 				}
+			},
+			{
+				"box": {
+					"id": "ps14-lb",
+					"maxclass": "newobj",
+					"text": "loadbang",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						"bang"
+					],
+					"patching_rect": [
+						1180.0,
+						130.0,
+						58,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-dsp",
+					"maxclass": "newobj",
+					"text": "dspstate~",
+					"numinlets": 1,
+					"numoutlets": 4,
+					"outlettype": [
+						"int",
+						"float",
+						"int",
+						"int"
+					],
+					"patching_rect": [
+						1180.0,
+						160.0,
+						67,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-lat",
+					"maxclass": "newobj",
+					"text": "expr 2048000. / max($f1\\, 1.)",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1200.0,
+						190.0,
+						160,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-off",
+					"maxclass": "newobj",
+					"text": "t b b b",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						"bang"
+					],
+					"patching_rect": [
+						1020.0,
+						190.0,
+						50,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-stop",
+					"maxclass": "message",
+					"text": "stop",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1080.0,
+						220.0,
+						35,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-ondel",
+					"maxclass": "newobj",
+					"text": "delay 46",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"bang"
+					],
+					"patching_rect": [
+						1180.0,
+						250.0,
+						58,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-one",
+					"maxclass": "message",
+					"text": "1",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1180.0,
+						280.0,
+						29,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-zero",
+					"maxclass": "message",
+					"text": "0",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1050.0,
+						280.0,
+						29,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-tf",
+					"maxclass": "newobj",
+					"text": "t f f",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"float",
+						"float"
+					],
+					"patching_rect": [
+						1180.0,
+						310.0,
+						40,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-ramp",
+					"maxclass": "message",
+					"text": "$1 25",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						60.0,
+						690.0,
+						39,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-line",
+					"maxclass": "newobj",
+					"text": "line~",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"outlettype": [
+						"signal",
+						"bang"
+					],
+					"patching_rect": [
+						60.0,
+						720.0,
+						34,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-gl",
+					"maxclass": "newobj",
+					"text": "*~",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"signal"
+					],
+					"patching_rect": [
+						142.0,
+						750.0,
+						30,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-gr",
+					"maxclass": "newobj",
+					"text": "*~",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"signal"
+					],
+					"patching_rect": [
+						188.0,
+						750.0,
+						30,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "ps14-why",
+					"maxclass": "comment",
+					"text": "1.4 LATENCY-TIMED ON/OFF: the shifted sound leaves the pfft~ one window (2048 samples)\nafter it goes in. On: feed + unmute at once, but wait that long before crossfading\nbypass -> shifter output (no dip). Off: crossfade back at once (no doubled tail),\nmute after 250 ms. Wait = 2048 samples in ms from the real samplerate (dspstate~).",
+					"linecount": 4,
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1370.0,
+						130.0,
+						470,
+						62.0
+					]
+				}
 			}
 		],
 		"lines": [
@@ -2434,30 +2692,6 @@
 					"source": [
 						"obj-10",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-52",
-						0
-					],
-					"source": [
-						"obj-106",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-53",
-						0
-					],
-					"source": [
-						"obj-106",
-						1
 					]
 				}
 			},
@@ -2774,24 +3008,12 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-503",
-						0
-					],
-					"source": [
-						"obj-501",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
 						"obj-504",
 						0
 					],
 					"source": [
 						"obj-502",
-						1
+						2
 					]
 				}
 			},
@@ -2803,7 +3025,7 @@
 					],
 					"source": [
 						"obj-502",
-						0
+						1
 					]
 				}
 			},
@@ -3400,19 +3622,6 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-10",
-						0
-					],
-					"order": 2,
-					"source": [
-						"st-t-on",
-						1
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
 						"obj-501",
 						0
 					],
@@ -3672,6 +3881,258 @@
 					],
 					"destination": [
 						"st-out",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-dsp",
+						0
+					],
+					"source": [
+						"ps14-lb",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-lat",
+						0
+					],
+					"source": [
+						"ps14-dsp",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-ondel",
+						1
+					],
+					"source": [
+						"ps14-lat",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-ondel",
+						0
+					],
+					"source": [
+						"obj-502",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-one",
+						0
+					],
+					"source": [
+						"ps14-ondel",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-tf",
+						0
+					],
+					"source": [
+						"ps14-one",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-off",
+						0
+					],
+					"source": [
+						"obj-501",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-stop",
+						0
+					],
+					"source": [
+						"ps14-off",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-ondel",
+						0
+					],
+					"source": [
+						"ps14-stop",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-zero",
+						0
+					],
+					"source": [
+						"ps14-off",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-tf",
+						0
+					],
+					"source": [
+						"ps14-zero",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-503",
+						0
+					],
+					"source": [
+						"ps14-off",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-10",
+						0
+					],
+					"source": [
+						"ps14-tf",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-ramp",
+						0
+					],
+					"source": [
+						"ps14-tf",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-line",
+						0
+					],
+					"source": [
+						"ps14-ramp",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-gl",
+						1
+					],
+					"source": [
+						"ps14-line",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-gr",
+						1
+					],
+					"source": [
+						"ps14-line",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-gl",
+						0
+					],
+					"source": [
+						"obj-106",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"ps14-gr",
+						0
+					],
+					"source": [
+						"obj-106",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-52",
+						0
+					],
+					"source": [
+						"ps14-gl",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-53",
+						0
+					],
+					"source": [
+						"ps14-gr",
 						0
 					]
 				}
