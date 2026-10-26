@@ -537,7 +537,7 @@
 						706.0,
 						33.0
 					],
-					"text": "Keep both files from this folder together, next to your patch: br.pitchshift.abs.1.4.maxpat and br.pitchshift.pfft.1.4.maxpat (the FFT part). Hover over an inlet for its range and default. The shift adds 2048 samples of latency to the wet sound."
+					"text": "Keep both files from this folder together, next to your patch: br.pitchshift.abs.1.4.maxpat and br.pitchshift.pfft.1.4.maxpat (the FFT part). Hover over an inlet for its range and default. The shift adds 1536 samples of latency to the wet sound."
 				}
 			},
 			{
