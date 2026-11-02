@@ -1,23 +1,30 @@
-# Ableton Max for Live device: br.pitchshift.1.4  
+# Ableton Max for Live device: br.pitchshift.2.0  
 
 By Brian Riordan  
 guaguanco127 [at] gmail [dot] com  
 brianriordanmusic [at] gmail [dot] com  
 [https://www.brianriordanmusic.com/](https://www.brianriordanmusic.com/) 
 
-Repository for br.pitchshift.1.4, with all related files, can be found here: [https://github.com/guaguanco127/br.pitchshift](https://github.com/guaguanco127/br.pitchshift)  
+Repository for br.pitchshift.2.0, with all related files, can be found here: [https://github.com/guaguanco127/br.pitchshift](https://github.com/guaguanco127/br.pitchshift)  
 Additional programs can be found here: [https://github.com/guaguanco127/br.max](https://github.com/guaguanco127/br.max)  
 
-Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with Max/MSP 8.5.6. 
+Versions 1.1 through 2.0 were updated with Max 9. Version 1.0 was created with Max/MSP 8.5.6. 
 
 ## Table of Contents 
 
+[What's New in 2.0](#whats-new-in-20)  
 [What's New in 1.4](#whats-new-in-14)  
 [What's New in 1.3](#whats-new-in-13)  
 [What's New in 1.1](#whats-new-in-11)  
 [About](#About)  
 [What is a Max for Live Device?](#M4L)  
 [How To Install](#Install)  
+
+## What's New in 2.0
+
+- **Same device, 2.0 sound engine.** The device now runs the same engine as the new br.pitchshift.2.0 abstraction: the Lowpass and Highpass only do their filter math while a dial moves and do no work at all while the effect is bypassed, and Dry/Wet glides inside the engine.
+- The controls, their names and the 1.4 On/Off timing are unchanged, so automation and presets from 1.4 carry over.
+- **One version number.** Every file in this repository is now 2.0.
 
 ## What's New in 1.4
 
@@ -44,7 +51,7 @@ This is a spectral Max/MSP abstraction, and Ableton Max for Live device that all
 
 This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512). For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
 
-Only works as an abstraction or a device. External objects and RNBO not available yet. The abstraction needs the file "br.pitchshift.pfft.1.4.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
+Only works as an abstraction or a device. External objects and RNBO not available (the FFT shifter is a pfft~, which RNBO cannot export). The abstractions need the file "br.pitchshift.pfft.2.0.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
 
 **On/Off:** Turn the effect on or bypass it. The default is bypass.
   
@@ -67,7 +74,7 @@ Max For Live brings the power and flexibility of Max to Ableton Live. Max For Li
 2. For Macintosh:  
 Go to your user folder  
 Then Music > Ableton > User Library > Presets > Audio Effects > Max Audio Effect  
-Copy and paste br.pitchshift.1.4.amxd into that folder
+Copy and paste br.pitchshift.2.0.amxd into that folder
 
 3. For Windows: \Users\[username]\Documents\Ableton\User Library\Presets\Audio Effects\Max Audio Effect  
 

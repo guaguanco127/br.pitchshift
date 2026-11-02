@@ -1,6 +1,6 @@
 # Max/MSP Patches, Abstractions, Externals, RNBO, VSTs, and Ableton Max for Live 
 
-## br.pitchshift.1.4
+## br.pitchshift.2.0
 
 
 By Brian Riordan  
@@ -8,13 +8,14 @@ guaguanco127 [at] gmail [dot] com
 brianriordanmusic [at] gmail [dot] com  
 [https://www.brianriordanmusic.com/](https://www.brianriordanmusic.com/) 
 
-Repository for br.pitchshift.1.4, with all related files, can be found here: [https://github.com/guaguanco127/br.pitchshift](https://github.com/guaguanco127/br.pitchshift)  
+Repository for br.pitchshift.2.0, with all related files, can be found here: [https://github.com/guaguanco127/br.pitchshift](https://github.com/guaguanco127/br.pitchshift)  
 Additional programs can be found here: [https://github.com/guaguanco127/br.max](https://github.com/guaguanco127/br.max)  
 
-Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with Max/MSP 8.5.6. 
+Versions 1.1 through 2.0 were updated with Max 9. Version 1.0 was created with Max/MSP 8.5.6. 
 
 ## Links
 
+[What's New in 2.0](#whats-new-in-20)  
 [What's New in 1.4](#whats-new-in-14)  
 [What's New in 1.3](#whats-new-in-13)  
 [What's New in 1.2](#whats-new-in-12)  
@@ -24,6 +25,18 @@ Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with M
 [Max/MSP Abstraction](https://github.com/guaguanco127/br.pitchshift/tree/main/MaxMSP%20Abstraction) To use as an abstraction within Max/MSP   
 
 **Max for Live note:** if Live's audio engine is off (no audio output device chosen, an orange bar at the bottom of Live), the device opens with its controls at 0 or their lowest value. Turn audio on and they jump to their default values by themselves.
+
+## What's New in 2.0
+
+- **Two files, same sound.** br.pitchshift is now split in two, like br.munge and br.scrub:
+  - **br.pitchshift.2.0** is the plain object: the whole pitch shifter with no panel. Every control inlet takes a number **or a signal**, so an LFO, an envelope or a follower can drive On/Off, Pitch, Dry/Wet, Lowpass or Highpass.
+  - **br.pitchshift.ui.2.0** is the familiar panel and State outlet around it. It replaces br.pitchshift.abs.1.4: same 7 inlets and 3 outlets in the same order, so it swaps in without rewiring (retype the bpatcher file as br.pitchshift.ui.2.0).
+- **Safe to modulate.** Values are kept inside each control's range whatever arrives. Dry/Wet, Lowpass and Highpass glide inside the object, so even a square wave cannot click. On/Off turns on while its signal is 0.5 or more and keeps the 1.4 timing (no dip, no doubled tail). Pitch is read every 20 ms, because the FFT shifter takes numbers only.
+- **No extra CPU while bypassed or still.** The Lowpass and Highpass now run inside one gen~: their filter math is only redone while a cutoff moves, and nothing is filtered while the effect is bypassed.
+- **Max for Live:** the device now runs the same 2.0 sound engine. Its controls, their names and the On/Off timing are unchanged, so automation and presets from 1.4 carry over.
+- **Settings sent at load are never lost.** Every inlet holds its value until the sound engine reads it, and unconnected inlets start at their defaults.
+- **New example patch** with the source menu (drum loop, voice, drone, mic), a **plain object** tab (the same messages into br.pitchshift.2.0), a **signal control** tab (LFOs into every inlet) and the State outlet tab.
+- **One version number.** Every file in this repository is now 2.0.
 
 ## What's New in 1.4
 
@@ -58,7 +71,7 @@ This is a spectral Max/MSP abstraction, and Ableton Max for Live device that all
 
 This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512). For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
 
-Only works as an abstraction or a device. External objects and RNBO not available yet. The abstraction needs the file "br.pitchshift.pfft.1.4.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
+Only works as an abstraction or a device. External objects and RNBO not available (the FFT shifter is a pfft~, which RNBO cannot export). The abstraction needs the file "br.pitchshift.pfft.2.0.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
 
 **On/Off:** Turn the effect on or bypass it. The default is bypass.
   
