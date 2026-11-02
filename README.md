@@ -23,6 +23,8 @@ Versions 1.1 through 1.4 were updated with Max 9. Version 1.0 was created with M
 [Ableton Max for Live Device](https://github.com/guaguanco127/br.pitchshift/tree/main/Ableton%20Max%20For%20Live) To use inside of Ableton Suite   
 [Max/MSP Abstraction](https://github.com/guaguanco127/br.pitchshift/tree/main/MaxMSP%20Abstraction) To use as an abstraction within Max/MSP   
 
+**Max for Live note:** if Live's audio engine is off (no audio output device chosen, an orange bar at the bottom of Live), the device opens with its controls at 0 or their lowest value. Turn audio on and they jump to their default values by themselves.
+
 ## What's New in 1.4
 
 - **No dip or doubling when switching On/Off.** The pitch-shifted sound leaves the FFT 1536 samples after the sound goes in. Turning On now keeps the dry sound playing until the shifted sound arrives, then crossfades to it. Turning Off crossfades straight back to the dry sound, so the shifted tail no longer plays on top of it.
