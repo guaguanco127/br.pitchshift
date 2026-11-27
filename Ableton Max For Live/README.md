@@ -49,7 +49,7 @@ Versions 1.1 through 2.0 were updated with Max 9. Version 1.0 was created with M
 
 This is a spectral Max/MSP abstraction, and Ableton Max for Live device that allows the user to transpose the pitch of a stereo signal up to two octaves and down to two octaves. Good for harmonization and microtonal pitch-shifting. Currently works in any sample rate or bit depth.
 
-This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512). For a latency-free version of a pitch-shifter (that introduces some artifacts) use [br.whammy](https://github.com/guaguanco127/br.whammy) instead.  
+This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512).  
 
 Only works as an abstraction or a device. External objects and RNBO not available (the FFT shifter is a pfft~, which RNBO cannot export). The abstractions need the file "br.pitchshift.pfft.2.0.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
 
