@@ -21,7 +21,7 @@ Versions 1.1 through 2.0 were updated with Max 9. Version 1.0 was created with M
 [What's New in 1.2](#whats-new-in-12)  
 [What's New in 1.1](#whats-new-in-11)  
 [About](#About)   
-[Ableton Max for Live Device](https://github.com/guaguanco127/br.pitchshift/tree/main/Ableton%20Max%20For%20Live) To use inside of Ableton Suite   
+[Ableton Max for Live Device](https://github.com/guaguanco127/br.pitchshift/tree/main/Ableton%20Max%20For%20Live) To use inside Ableton Live Suite   
 [Max/MSP Abstraction](https://github.com/guaguanco127/br.pitchshift/tree/main/MaxMSP%20Abstraction) To use as an abstraction within Max/MSP   
 
 **Max for Live note:** if Live's audio engine is off (no audio output device chosen, an orange bar at the bottom of Live), the device opens with its controls at 0 or their lowest value. Turn audio on and they jump to their default values by themselves.
@@ -67,17 +67,17 @@ Versions 1.1 through 2.0 were updated with Max 9. Version 1.0 was created with M
 
 ## <a name="About"></a>About
 
-This is a spectral Max/MSP abstraction, and Ableton Max for Live device that allows the user to transpose the pitch of a stereo signal up to two octaves and down to two octaves. Good for harmonization and microtonal pitch-shifting. Currently works in any sample rate or bit depth.
+This is a spectral Max/MSP abstraction and Ableton Max for Live device that allows the user to transpose a stereo signal up to two octaves up or down. Good for harmonization and microtonal pitch-shifting. It works at any sample rate or bit depth.
 
 This effect introduces a latency of 1536 samples (the FFT window of 2048 minus its hop of 512).  
 
-Only works as an abstraction or a device. External objects and RNBO not available (the FFT shifter is a pfft~, which RNBO cannot export). The abstraction needs the file "br.pitchshift.pfft.2.0.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
+It only works as an abstraction or a device. External objects and RNBO are not available (the FFT shifter is a pfft~, which RNBO cannot export). The abstraction needs the file "br.pitchshift.pfft.2.0.maxpat" in the same folder (it is in the MaxMSP Abstraction folder); the Max for Live device is frozen and already contains it.
 
 **On/Off:** Turn the effect on or bypass it. The default is bypass.
   
 **Pitchshift:** Pitch-shift factor in semitones, -24 to 24. The default is 0. Microtonal pitch-shifting is possible by using numbers in between integers. For example, -0.50 is pitch-shifted down by a quarter tone.   
 
-**Dry/Wet:** The amount of dry and wet signal between 0 and 100. The default is 100. The wet signal is latent by 1536 samples. 
+**Dry/Wet:** The amount of dry and wet signal between 0 and 100. The default is 100. The wet signal is delayed by 1536 samples. 
 
 **Lowpass:** Filters the high frequencies out of the sound before it is pitch-shifted, between 500 Hz and 20,000 Hz. The default is 20,000 Hz (fully open). Lower it to keep noisy highs from turning into artifacts, especially when shifting up.
 
